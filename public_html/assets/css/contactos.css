@@ -1,0 +1,470 @@
+/* =================================================
+   CONTACTOS – HERO
+   ================================================= */
+.contactos {
+    width: 100%;
+    min-height: 100vh;
+    padding: 180px 5% 80px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: url('../images/empresa.jpg') center / cover no-repeat;
+}
+
+.contactos::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(15, 15, 15, 0.6);
+    z-index: 0;
+}
+
+.contactos-text {
+    max-width: 600px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease;
+}
+
+.contactos-text:hover {
+    transform: scale(1.05);
+}
+
+.contactos-text h2 {
+    margin: 10px 0 20px;
+    font-size: clamp(36px, 6vw, 80px);
+}
+
+.contactos-text p {
+    font-size: 18px;
+    line-height: 1.8;
+    font-weight: bold;
+}
+
+.contactos-line {
+    width: 80%;
+    margin: 20px auto;
+    border: none;
+    border-top: 2px solid #ffffff;
+}
+
+/* =================================================
+   CONTENT WRAP (GRID PRINCIPAL)
+   ================================================= */
+.content-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    justify-items: center;
+    align-items: start;
+    gap: 60px;
+    padding: 80px 5%;
+}
+
+/* =================================================
+   ESSENTIAL (CONTACTOS)
+   ================================================= */
+.essential {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 800px;
+    width: 100%;
+}
+
+/* BLOCO INDIVIDUAL */
+.morada,
+.telefone,
+.email {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    gap: 10px;
+    position: relative;
+}
+
+
+/* LINHAS VERTICAIS */
+.morada::after,
+.telefone::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 100%;
+    background-color: #cccccc;
+}
+
+.email::after {
+    display: none;
+}
+
+/* =================================================
+   ÍCONES
+   ================================================= */
+.morada-logo,
+.telefone-logo,
+.email-logo {
+    width: 50px;
+    height: 50px;
+    background-color: #005a5b;
+    cursor: pointer;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+}
+
+.morada-logo {
+    mask-image: url('../images/address.png');
+}
+
+.telefone-logo {
+    mask-image: url('../images/phone.png');
+}
+
+.email-logo {
+    mask-image: url('../images/email.png');
+}
+
+/* =================================================
+   TEXTO
+   ================================================= */
+.morada h2,
+.telefone h2,
+.email h2 {
+    font-size: 22px;
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+.morada p,
+.telefone p,
+.email p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 2px 0;
+}
+
+.texto-verde {
+    color: #12918a;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* =================================================
+   MAPA – RESPONSIVO (SEM CORTES)
+   ================================================= */
+.mapa {
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 16 / 9;
+    position: relative;
+}
+
+.mapa iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 12px;
+}
+
+.mapa-wrap {
+    overflow-x: hidden;
+    width: 100%;
+}
+/* =================================================
+   RESPONSIVO
+   ================================================= */
+@media (max-width: 900px) {
+
+    .essential {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .morada::after,
+    .telefone::after {
+        display: none;
+    }
+    body {
+        overflow-x: hidden;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+
+    .contactos {
+        padding: 140px 5% 60px;
+    }
+
+    .mapa {
+        aspect-ratio: 4 / 3;
+        max-width: 100%;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+}
+
+/* Telemóveis pequenos */
+@media (max-width: 460px) {
+
+    .content-wrap {
+        grid-template-columns: 1fr;
+        padding: 60px 20px;
+    }
+    
+
+    .mapa {
+        max-width: 100%;
+        aspect-ratio: 1 / 1; /* quadrado */
+    }
+    body {
+        overflow-x: hidden;
+    }
+}
+
+/* telefone e email clicáveis, com a cor do site */
+.texto-verde a {
+    color: inherit;
+    text-decoration: none;
+}
+.texto-verde a:hover { text-decoration: underline; }
+
+/* ================= MAPA (só carrega com autorização) ================= */
+.mapa-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px dashed rgba(169, 199, 198, 0.4);
+    background: rgba(20, 40, 44, 0.6);
+    color: #e5f6f7;
+    font-size: 15px;
+}
+
+.mapa-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.mapa-botoes button,
+.mapa-botoes a {
+    padding: 10px 20px;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.mapa-botoes button {
+    border: none;
+    background: linear-gradient(135deg, #12918a, #007374);
+    color: #fff;
+}
+
+.mapa-botoes a {
+    border: 1px solid rgba(169, 199, 198, 0.5);
+    color: #e5f6f7;
+}
+
+
+/* =====================================================================
+   CONTACTOS COM AS CORES DA MARCA
+   ===================================================================== */
+
+/* ---------- topo ---------- */
+.contactos {
+    min-height: 72vh;
+    padding-top: 160px;
+    padding-bottom: 90px;
+}
+
+.contactos::before {
+    background: linear-gradient(180deg, rgba(14, 34, 37, 0.55) 0%, rgba(14, 34, 37, 0.8) 70%, var(--tf-fundo) 100%);
+}
+
+.contactos-text:hover { transform: none; }
+
+.contactos-text h2 {
+    color: var(--tf-texto);
+    letter-spacing: 2px;
+    margin-bottom: 0;
+}
+
+.contactos-line {
+    width: 64px;
+    height: 3px;
+    margin: 18px auto 22px;
+    border: none;
+    border-radius: 2px;
+    background: var(--tf-dourado);
+}
+
+.contactos-text p {
+    font-weight: 500;
+    color: #e5f2f1;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* ---------- contactos: estilo minimalista ---------- */
+.content-wrap {
+    grid-template-columns: 1fr;
+    max-width: 1120px;
+    margin: 0 auto;
+    gap: 56px;
+    padding: 80px 5% 40px;
+}
+
+.essential {
+    max-width: none;
+    gap: 48px;
+}
+
+.morada,
+.telefone,
+.email {
+    align-items: flex-start;
+    text-align: left;
+    padding: 28px 0 0;
+    gap: 6px;
+    background: none;
+    border: none;
+    border-top: 1px solid var(--tf-linha);
+    border-radius: 0;
+    position: relative;
+    transition: none;
+}
+
+/* traço dourado que cresce ao passar o rato */
+.morada::before,
+.telefone::before,
+.email::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--tf-dourado);
+    transition: width 0.35s ease;
+}
+
+.morada:hover::before,
+.telefone:hover::before,
+.email:hover::before { width: 100%; }
+
+.morada::after,
+.telefone::after,
+.email::after { display: none; }
+
+/* ícone pequeno, sem moldura */
+.essential > div > a:first-child {
+    order: 0;
+    display: block;
+    margin-bottom: 14px;
+}
+
+.morada-logo,
+.telefone-logo,
+.email-logo {
+    width: 26px;
+    height: 26px;
+    background-color: var(--tf-dourado);
+}
+
+/* título pequeno por cima */
+.morada h2,
+.telefone h2,
+.email h2 {
+    order: 1;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    color: var(--tf-dourado);
+}
+
+/* o contacto em destaque */
+.texto-verde,
+.morada .texto-verde,
+.telefone .texto-verde,
+.email .texto-verde {
+    order: 2;
+    margin: 6px 0 0;
+    font-size: clamp(18px, 1.7vw, 21px);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--tf-texto);
+    word-break: break-word;
+}
+
+.texto-verde a { transition: color 0.2s ease; }
+.texto-verde a:hover { color: var(--tf-dourado); text-decoration: none; }
+
+/* texto de apoio por baixo */
+.morada p:not(.texto-verde),
+.telefone p:not(.texto-verde),
+.email p:not(.texto-verde) {
+    order: 3;
+    margin: 4px 0 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--tf-texto-suave);
+}
+
+/* ---------- mapa ---------- */
+.mapa-wrap { overflow: visible; }
+
+.mapa {
+    max-width: none;
+    aspect-ratio: 21 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--tf-linha);
+}
+
+.mapa iframe { border-radius: 0; display: block; }
+
+.mapa-placeholder {
+    border: none;
+    border-radius: 0;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(196, 162, 106, 0.08), transparent 60%),
+        var(--tf-superficie);
+}
+
+.mapa-placeholder strong { color: var(--tf-texto); font-size: 17px; }
+.mapa-placeholder p { color: var(--tf-texto-suave); }
+
+.mapa-botoes button { background: var(--tf-verde-vivo); }
+.mapa-botoes button:hover { background: #17a59d; }
+.mapa-botoes a { color: var(--tf-texto); border-color: var(--tf-linha); }
+.mapa-botoes a:hover { border-color: var(--tf-dourado); color: var(--tf-dourado); }
+
+@media (max-width: 900px) {
+    .essential { grid-template-columns: 1fr; gap: 36px; }
+    .mapa { aspect-ratio: auto; height: 340px; }
+}
+
+@media (max-width: 768px) {
+    .contactos { min-height: 60vh; padding-top: 130px; padding-bottom: 60px; }
+    .content-wrap { padding-top: 40px; }
+}

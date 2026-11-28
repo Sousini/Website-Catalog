@@ -1,0 +1,83 @@
+RewriteEngine On
+
+# ---------------- Forçar HTTPS (exceto renovação do certificado SSL) ----------------
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# =====================================================================
+#  MODO "SITE EM OBRAS"
+#  - LIGADO enquanto existir o ficheiro  manutencao.on  nesta pasta.
+#  - Para DESLIGAR: apaga ou muda o nome de  manutencao.on  (ex.: manutencao.off)
+#  - Tu continuas a ver o site normal depois de abrir uma vez:
+#        /obras-acesso.php?chave=TROCAR_ESTA_CHAVE
+#  - Os visitantes recebem a página manutencao.html (código 503,
+#    que diz ao Google que é temporário e não estraga o SEO).
+#  (o mesmo bloco existe em catalogo/.htaccess)
+# =====================================================================
+RewriteCond %{DOCUMENT_ROOT}/manutencao.on -f
+RewriteCond %{HTTP_COOKIE} !(^|;\s*)tf_obras=TROCAR_ESTA_CHAVE(;|$)
+# Opcional: deixar passar o teu IP (tira o # e põe o teu IP)
+# RewriteCond %{REMOTE_ADDR} !^123\.45\.67\.89$
+RewriteCond %{REQUEST_URI} !^/manutencao\.html$
+RewriteCond %{REQUEST_URI} !^/obras-acesso\.php$
+RewriteCond %{REQUEST_URI} !^/assets/images/(Logo\.png|favicon\.ico)$
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ - [R=503,L]
+
+ErrorDocument 503 /manutencao.html
+
+<Files "manutencao.on">
+    Require all denied
+</Files>
+# ================== FIM DO MODO "SITE EM OBRAS" ======================
+
+
+# sitemap e robots gerados automaticamente
+RewriteRule ^sitemap\.xml$ /sitemap.php [L]
+RewriteRule ^robots\.txt$ /robots.php [L]
+
+# catálogo (mantém)
+RewriteRule ^catalogo/([^/]+)/?$ /catalogo/index.php?secao=$1 [L,QSA]
+
+# remover index.php
+RewriteCond %{THE_REQUEST} /index\.php [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+
+# painel sem ".php" no endereço (ex.: /gestao/login.php -> /gestao/login)
+RewriteCond %{REQUEST_METHOD} GET
+RewriteCond %{THE_REQUEST} \s/gestao/([^\s?]+)\.php[\s?] [NC]
+RewriteRule ^gestao/(.+)\.php$ /gestao/$1 [R=301,L]
+
+# 🔥 URLs limpas para ficheiros .php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ $1.php [L]
+
+<Files "init.php">
+    Require all denied
+</Files>
+
+<Files ".user.ini">
+    Require all denied
+</Files>
+
+# Não mostrar listagens de pastas
+Options -Indexes
+
+# ---------------- Velocidade: compressão e cache ----------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png  "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/x-icon "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType application/pdf "access plus 7 days"
+</IfModule>

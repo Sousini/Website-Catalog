@@ -1,0 +1,84 @@
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.6s ease-out, transform 1.3s ease-out;
+}
+
+.reveal-slide-left {
+    opacity: 0;
+    transform: translateX(-70px);
+    transition: opacity 1.6s ease-out, transform 1.3s ease-out;
+}
+
+.reveal-slide-right {
+    opacity: 0;
+    transform: translateX(70px);
+    transition: opacity 1.6s ease-out, transform 1.3s ease-out;
+}
+
+
+/* Contactos */
+.reveal-hero {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.6s ease-out, transform 1.3s ease-out;
+}
+
+.reveal-hero.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-stagger {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.reveal-stagger.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVO MAPA CONTACTOS */
+
+@media (max-width: 1024px) {
+    .mapa-wrap.reveal-slide-right {
+        transform: translateX(30px);
+    }
+}
+
+
+@media (max-width: 768px) {
+    .mapa-wrap.reveal-slide-right {
+        transform: translateX(15px);
+    }
+}
+
+@media (max-width: 460px) {
+    .mapa-wrap.reveal-slide-right {
+        transform: translateX(0px);
+        opacity: 0;
+        transition: opacity 1.6s ease-out;
+    }
+    .mapa-wrap.reveal-slide-right.active {
+        opacity: 1;
+    }
+}
+
+
+
+.reveal-slide-left.active,
+.reveal-slide-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.parallax {
+    transition: transform 0.1s ease-out;
+}

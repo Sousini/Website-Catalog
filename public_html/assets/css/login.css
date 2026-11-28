@@ -1,0 +1,114 @@
+.login-container {
+    max-width: 400px;
+    margin: 150px auto;
+    padding: 30px 25px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    text-align: center;
+}
+
+.login-container h1 {
+    margin-bottom: 25px;
+    color: #5cc2b8;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-container input[type="text"],
+.login-container input[type="password"] {
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.3);
+    background-color: rgba(255,255,255,0.05);
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.login-container input:focus {
+    border-color: #5cc2b8;
+    outline: none;
+    background-color: rgba(255,255,255,0.1);
+}
+
+.login-container button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #12918a;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-container button:hover {
+    background: linear-gradient(135deg, #007374, #5cc2b8);
+    transform: translateY(-2px);
+}
+
+.login-container .error {
+    color: #ff5555;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 40px;
+}
+
+.password-wrapper button {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.login-logo {
+    width: 150px;
+    height: auto;
+    margin: 0 auto 18px;
+    display: block;
+}
+
+.login-voltar {
+    display: inline-block;
+    margin-top: 20px;
+    color: #a9c7c6;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.login-voltar:hover { color: #5cc2b8; }
+
+@media (max-width: 480px) {
+    .login-container { margin: 60px 16px; }
+}
+
+/* traço dourado por baixo do título */
+.login-container h1::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    margin: 14px auto 0;
+    border-radius: 2px;
+    background: var(--tf-dourado);
+}
