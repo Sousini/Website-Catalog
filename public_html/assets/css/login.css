@@ -1,114 +1,384 @@
-.login-container {
-    max-width: 400px;
-    margin: 150px auto;
-    padding: 30px 25px;
-    background: rgba(255,255,255,0.05);
-    border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-    backdrop-filter: blur(10px);
-    color: #fff;
-    text-align: center;
+/* =====================================================================
+   LOGIN DO PAINEL — duas colunas: marca + formulário
+   ===================================================================== */
+
+body.pagina-login {
+    min-height: 100vh;
+    background: var(--tf-fundo);
 }
 
-.login-container h1 {
-    margin-bottom: 25px;
-    color: #5cc2b8;
+.login {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(420px, 1fr);
+    min-height: 100vh;
+    width: 100%;
 }
 
-.login-container form {
+/* ---------------- lado da marca ---------------- */
+.login-marca {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    justify-content: space-between;
+    padding: 48px clamp(32px, 5vw, 72px);
+    overflow: hidden;
+    color: #fff;
+    isolation: isolate;
 }
 
-.login-container input[type="text"],
-.login-container input[type="password"] {
-    padding: 12px;
-    border-radius: 8px;
-    border: 2px solid rgba(255,255,255,0.3);
-    background-color: rgba(255,255,255,0.05);
-    color: #fff;
+.login-marca-fundo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(160deg, rgba(14, 34, 37, 0.55) 0%, rgba(14, 34, 37, 0.78) 55%, rgba(14, 34, 37, 0.96) 100%),
+        url('/assets/images/maquina.jpg') center / cover no-repeat;
+    transform: scale(1.04);
+    animation: aproximar 18s ease-out forwards;
+}
+
+@keyframes aproximar { to { transform: scale(1); } }
+
+.login-marca::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(180deg, transparent, rgba(196, 162, 106, 0.5), transparent);
+}
+
+.login-marca-logo {
+    width: 170px;
+    height: auto;
+}
+
+.login-marca-texto { max-width: 460px; }
+
+.login-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--tf-dourado);
+}
+
+.login-marca-titulo {
+    margin: 14px 0 16px;
+    font-size: clamp(34px, 3.6vw, 52px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+}
+
+.login-marca-titulo span { color: var(--tf-dourado); }
+
+.login-marca-sub {
     font-size: 16px;
-    transition: all 0.3s ease;
+    line-height: 1.6;
+    color: #d6e6e4;
 }
 
-.login-container input:focus {
-    border-color: #5cc2b8;
-    outline: none;
-    background-color: rgba(255,255,255,0.1);
+.login-marca-rodape {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.55);
 }
 
-.login-container button {
-    padding: 12px 20px;
-    border: none;
-    border-radius: 25px;
-    background: #12918a;
-    color: #fff;
+/* ---------------- lado do formulário ---------------- */
+.login-form-lado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 32px;
+    background:
+        radial-gradient(circle at 80% 10%, rgba(18, 145, 138, 0.12), transparent 45%),
+        var(--tf-fundo);
+}
+
+.login-caixa {
+    width: 100%;
+    max-width: 380px;
+    animation: subir 0.5s ease both;
+}
+
+@keyframes subir {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-logo-movel { display: none; }
+
+.login-caixa h1 {
+    margin: 10px 0 8px;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--tf-texto);
+    letter-spacing: -0.3px;
+}
+
+.login-intro {
+    margin-bottom: 30px;
+    font-size: 15px;
+    color: var(--tf-texto-suave);
+}
+
+/* erro */
+.login-erro {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(229, 83, 75, 0.1);
+    border: 1px solid rgba(229, 83, 75, 0.35);
+    color: #ffb3ad;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.login-erro svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* campos */
+#formLogin {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: text;
+}
+
+.campo-nome {
+    font-size: 13px;
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
+    color: #cfe1df;
 }
 
-.login-container button:hover {
-    background: linear-gradient(135deg, #007374, #5cc2b8);
-    transform: translateY(-2px);
-}
-
-.login-container .error {
-    color: #ff5555;
-    margin-top: 10px;
-    font-weight: 600;
-}
-
-
-.password-wrapper {
+.campo-caixa {
     position: relative;
     display: flex;
     align-items: center;
 }
 
-.password-wrapper input {
-    width: 100%;
-    padding-right: 40px;
-}
-
-.password-wrapper button {
+.campo-caixa > svg {
     position: absolute;
-    right: 10px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 18px;
+    left: 15px;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #7fa3a1;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+    transition: stroke 0.2s ease;
 }
 
-.login-logo {
-    width: 150px;
-    height: auto;
-    margin: 0 auto 18px;
-    display: block;
+.campo input {
+    width: 100%;
+    height: 52px;
+    padding: 0 48px 0 46px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
-.login-voltar {
-    display: inline-block;
-    margin-top: 20px;
-    color: #a9c7c6;
-    font-size: 14px;
-    text-decoration: none;
+.campo input:hover { border-color: rgba(255, 255, 255, 0.22); }
+
+.campo input:focus {
+    outline: none;
+    border-color: var(--tf-verde-claro);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 4px rgba(92, 194, 184, 0.14);
 }
 
-.login-voltar:hover { color: #5cc2b8; }
+.campo-caixa:focus-within > svg { stroke: var(--tf-verde-claro); }
 
-@media (max-width: 480px) {
-    .login-container { margin: 60px 16px; }
+.campo.falta input {
+    border-color: rgba(229, 83, 75, 0.7);
+    box-shadow: 0 0 0 4px rgba(229, 83, 75, 0.12);
 }
 
-/* traço dourado por baixo do título */
-.login-container h1::after {
-    content: "";
-    display: block;
+/* autopreenchimento do navegador sem fundo amarelo/branco */
+.campo input:-webkit-autofill {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0 100px #132c2f inset;
+    caret-color: #fff;
+}
+
+/* mostrar / esconder senha */
+.ver-senha {
+    position: absolute;
+    right: 6px;
     width: 40px;
-    height: 2px;
-    margin: 14px auto 0;
-    border-radius: 2px;
-    background: var(--tf-dourado);
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.ver-senha:hover { background: rgba(255, 255, 255, 0.06); }
+
+.ver-senha:focus-visible {
+    outline: 2px solid var(--tf-verde-claro);
+    outline-offset: 1px;
+}
+
+.ver-senha svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: #9dbcba;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ver-senha .olho-fechado { display: none; }
+.ver-senha.a-mostrar .olho-aberto { display: none; }
+.ver-senha.a-mostrar .olho-fechado { display: block; }
+
+.aviso-maiusculas {
+    font-size: 12.5px;
+    color: var(--tf-dourado);
+}
+
+/* botão */
+.login-botao {
+    margin-top: 8px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    border-radius: 12px;
+    background: var(--tf-verde-vivo);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.login-botao svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+}
+
+.login-botao:hover { background: #17a59d; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32); }
+.login-botao:hover svg { transform: translateX(3px); }
+.login-botao:active { transform: translateY(1px); }
+
+.login-botao:focus-visible {
+    outline: 2px solid var(--tf-dourado);
+    outline-offset: 3px;
+}
+
+.login-botao.a-entrar { opacity: 0.8; cursor: wait; }
+.login-botao.a-entrar svg { display: none; }
+
+/* rodapé */
+.login-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--tf-linha);
+    font-size: 13.5px;
+}
+
+.login-rodape a {
+    color: var(--tf-texto-suave);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.login-rodape a:hover { color: var(--tf-dourado); }
+
+.login-seguro {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #6f9291;
+}
+
+.login-seguro svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+/* ---------------- ecrãs pequenos ---------------- */
+@media (max-width: 900px) {
+    .login { grid-template-columns: 1fr; }
+    .login-marca { display: none; }
+
+    .login-form-lado {
+        min-height: 100vh;
+        align-items: flex-start;
+        padding: 56px 24px 32px;
+        background:
+            linear-gradient(180deg, rgba(14, 34, 37, 0.7), var(--tf-fundo) 300px),
+            url('/assets/images/maquina.jpg') top center / 100% auto no-repeat,
+            var(--tf-fundo);
+    }
+
+    .login-logo-movel {
+        display: block;
+        width: 130px;
+        height: auto;
+        margin-bottom: 72px;
+    }
+
+    .login-caixa h1 { font-size: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-marca-fundo,
+    .login-caixa { animation: none; transform: none; }
+}
+
+/* logótipo em branco sobre o fundo escuro */
+.login-marca-logo,
+.login-logo-movel {
+    filter: brightness(0) invert(1);
+    opacity: 0.95;
 }
